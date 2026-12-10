@@ -9,7 +9,7 @@ import { cx } from "./ui";
 export function LogoMark({ size = 46, className }: { size?: number; className?: string }) {
   return (
     <span className={cx("flex shrink-0 items-center justify-center bg-white", className)} style={{ width: size, height: size, borderRadius: size * 0.3 }}>
-      <Image src="/logo-mark.png" alt="MyWallet" width={254} height={142} style={{ width: size * 0.82, height: "auto" }} priority />
+      <Image src="/logo-mark.png" alt="MyWallet" width={640} height={355} style={{ width: size * 0.82, height: "auto" }} priority />
     </span>
   );
 }
@@ -37,8 +37,8 @@ export function LogoLoader({ label }: { label?: string }) {
           <Image
             src="/logo-mark.png"
             alt=""
-            width={254}
-            height={142}
+            width={640}
+            height={355}
             className="drop-shadow-[0_10px_24px_rgba(0,0,0,.45)]"
             style={{ width: 124, height: "auto" }}
             priority

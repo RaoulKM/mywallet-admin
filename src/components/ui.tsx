@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useRef, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode } from "react";
 import { useI18n } from "@/i18n/I18nProvider";
 import { formatLocalPhone } from "@/lib/format";
-import { IconAlert, IconBack, IconCheck, IconX } from "./icons";
+import { IconAlert, IconBack, IconCheck, IconEye, IconEyeOff, IconX } from "./icons";
 
 export function cx(...c: (string | false | null | undefined)[]) {
   return c.filter(Boolean).join(" ");
@@ -69,7 +69,7 @@ export function Spinner({ className }: { className?: string }) {
 
 export function Field({ label, hint, error, children, htmlFor }: { label: string; hint?: ReactNode; error?: string; children: ReactNode; htmlFor?: string }) {
   return (
-    <div className="flex flex-col gap-1.5">
+    <div className="flex min-w-0 flex-col gap-1.5">
       <label htmlFor={htmlFor} className="text-[13px] font-semibold text-muted">
         {label}
       </label>
@@ -90,10 +90,45 @@ export function TextInput({
   ...rest
 }: InputHTMLAttributes<HTMLInputElement> & { label: string; hint?: ReactNode; error?: string }) {
   const id = useId();
+  const [show, setShow] = useState(false);
+  const isPassword = rest.type === "password";
   return (
     <Field label={label} hint={hint} error={error} htmlFor={id}>
-      <input id={id} {...rest} className={cx(inputClass, error && "border-danger", className)} aria-invalid={!!error} />
+      {isPassword ? (
+        <div className="relative">
+          <input
+            id={id}
+            {...rest}
+            type={show ? "text" : "password"}
+            className={cx(inputClass, "pr-14", error && "border-danger", className)}
+            aria-invalid={!!error}
+          />
+          <RevealButton shown={show} onToggle={() => setShow((v) => !v)} className="absolute right-1.5 top-1/2 -translate-y-1/2" />
+        </div>
+      ) : (
+        <input id={id} {...rest} className={cx(inputClass, error && "border-danger", className)} aria-invalid={!!error} />
+      )}
     </Field>
+  );
+}
+
+/** Eye button that shows or hides a password or secret code. */
+export function RevealButton({ shown, onToggle, className }: { shown: boolean; onToggle: () => void; className?: string }) {
+  const { t } = useI18n();
+  return (
+    <button
+      type="button"
+      onClick={(e) => {
+        e.stopPropagation();
+        onToggle();
+      }}
+      aria-label={shown ? t("common.hide") : t("common.show")}
+      aria-pressed={shown}
+      title={shown ? t("common.hide") : t("common.show")}
+      className={cx("flex h-10 w-10 items-center justify-center rounded-xl text-muted transition-colors hover:bg-brand-soft hover:text-brand", className)}
+    >
+      {shown ? <IconEyeOff size={19} /> : <IconEye size={19} />}
+    </button>
   );
 }
 

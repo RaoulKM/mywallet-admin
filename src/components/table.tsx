@@ -53,7 +53,7 @@ export function DataTable<T>({
               className={cx("border-b border-line last:border-0", onRowClick && "cursor-pointer hover:bg-field/70 focus-visible:bg-field/70")}
             >
               {columns.map((c) => (
-                <td key={c.key} className={cx("px-4 py-3 align-middle", c.align === "right" && "text-right", c.className)}>
+                <td key={c.key} className={cx("px-4 py-3 align-middle whitespace-nowrap", c.align === "right" && "text-right", c.className)}>
                   {c.render(r)}
                 </td>
               ))}
@@ -166,5 +166,9 @@ export function Json({ value }: { value: unknown }) {
 }
 
 export function FilterBar({ children }: { children: ReactNode }) {
-  return <div className="flex flex-wrap items-end gap-3">{children}</div>;
+  return (
+    <div className="flex flex-wrap items-end gap-3 rounded-[20px] border border-line bg-white p-4 [&>*:first-child]:min-w-[220px] [&>*:first-child]:flex-[2]">
+      {children}
+    </div>
+  );
 }

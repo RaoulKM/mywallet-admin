@@ -12,6 +12,11 @@ export function amountOnly(value: number, locale: Locale) {
   return new Intl.NumberFormat(tag(locale), { maximumFractionDigits: 0 }).format(Math.round(value)).replace(/ /g, " ");
 }
 
+/** 184 500 000 → "184.5 M" (en) / "184,5 M" (fr). */
+export function compact(value: number, locale: Locale) {
+  return new Intl.NumberFormat(tag(locale), { notation: "compact", maximumFractionDigits: 1 }).format(value).replace(/ /g, " ");
+}
+
 export function date(value: string | null | undefined, locale: Locale, opts: Intl.DateTimeFormatOptions = { day: "numeric", month: "short", year: "numeric" }) {
   if (!value) return "";
   return new Intl.DateTimeFormat(tag(locale), { timeZone: "Africa/Douala", ...opts }).format(new Date(value));

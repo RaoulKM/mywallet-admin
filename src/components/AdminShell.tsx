@@ -98,7 +98,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="min-h-dvh bg-[#F7F9F7] lg:flex">
-      <aside className="wm-dark sticky top-0 hidden h-dvh w-[256px] shrink-0 overflow-y-auto lg:block">{sidebar}</aside>
+      <aside className="wm-dark sticky top-0 hidden h-dvh w-[240px] shrink-0 xl:w-[256px] overflow-y-auto lg:block">{sidebar}</aside>
 
       {/* Mobile top bar + slide-in menu */}
       <header className="wm-dark sticky top-0 z-30 flex items-center justify-between px-4 py-3 text-white lg:hidden">
@@ -125,7 +125,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
         </div>
       )}
 
-      <main className="mx-auto w-full max-w-[1320px] min-w-0 flex-1 px-4 py-6 lg:px-10 lg:py-9">{children}</main>
+      <main className="mx-auto w-full max-w-[1400px] min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8 2xl:px-10">{children}</main>
     </div>
   );
 }

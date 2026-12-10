@@ -49,6 +49,11 @@ body {
 }
 
 @layer base {
+  input,
+  select,
+  textarea {
+    min-width: 0;
+  }
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible,
@@ -111,7 +116,25 @@ body {
   animation: mw-dot 1.2s 0.4s infinite;
 }
 
+@keyframes mw-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.mw-float {
+  animation: mw-float 5s ease-in-out infinite;
+}
+.mw-float-slow {
+  animation: mw-float 7s ease-in-out 1s infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .mw-float,
+  .mw-float-slow,
   .mw-spin,
   .mw-breath,
   .mw-bar,

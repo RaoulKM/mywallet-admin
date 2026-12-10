@@ -21,13 +21,18 @@ export default function TransfersPage() {
   const [status, setStatus] = useState("");
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
+  const [openRef, setOpenRef] = useState<string | null>(null);
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setStatus(queryParam("status"));
+    const ref = queryParam("ref");
+    if (ref) {
+      setQ(ref);
+      setOpenRef(ref);
+    }
   }, []);
   const dq = useDebounced(q);
   const list = usePaged<TransferRow>("/admin/transfers", { q: dq, status, from, to });
-  const [openRef, setOpenRef] = useState<string | null>(null);
 
   const columns: Column<TransferRow>[] = [
     { key: "ref", label: t("common.reference"), render: (r) => <Mono>{r.reference}</Mono> },
