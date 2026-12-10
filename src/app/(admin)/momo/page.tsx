@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { LoadError, Mono, SearchInput, Select, Title } from "@/components/common";
+import { Loading, LoadError, Mono, SearchInput, Select, Title } from "@/components/common";
 import { MoMoOpCard } from "@/components/MoMoOps";
 import { DataTable, Drawer, FilterBar, Pager, Section, type Column } from "@/components/table";
 import { cx, StatusBadge, Toggle } from "@/components/ui";
@@ -108,7 +108,7 @@ function OperationDrawer({ id, onClose }: { id: number; onClose: () => void }) {
   return (
     <Drawer open onClose={onClose} title={t("momo.operation")}>
       {error && !data ? <LoadError error={error} onRetry={reload} /> : null}
-      {!data && !error && <p className="text-muted">{t("common.loading")}</p>}
+      {!data && !error && <Loading />}
       {data && (
         <Section title={data.external_id}>
           <MoMoOpCard op={data} defaultOpen />

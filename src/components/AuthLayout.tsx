@@ -28,7 +28,7 @@ export function AuthLayout({ title, subtitle, children }: { title: string; subti
         <div className="hidden flex-col gap-8 lg:flex">
           <AdminHero className="[@media(max-height:760px)]:hidden" />
           <div className="flex max-w-md flex-col gap-3">
-            <p className="text-[32px] leading-tight font-extrabold xl:text-[36px]">{t("auth.heroTitle")}</p>
+            <p className="font-display text-[32px] leading-tight font-extrabold xl:text-[36px]">{t("auth.heroTitle")}</p>
             <span className="h-1 w-16 rounded-full bg-gold" />
           </div>
         </div>

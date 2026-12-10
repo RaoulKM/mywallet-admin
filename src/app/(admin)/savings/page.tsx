@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { LoadError, Mono, SearchInput, Select, Title } from "@/components/common";
+import { Loading, LoadError, Mono, SearchInput, Select, Title } from "@/components/common";
 import { DataTable, Drawer, FilterBar, Pager, Section, type Column } from "@/components/table";
 import { Row, StatusBadge } from "@/components/ui";
 import { useI18n } from "@/i18n/I18nProvider";
@@ -105,7 +105,7 @@ function SavingsDrawer({ id, onClose }: { id: number; onClose: () => void }) {
   return (
     <Drawer open onClose={onClose} title={s?.name ?? t("savings.name")}>
       {error && !s ? <LoadError error={error} onRetry={reload} /> : null}
-      {!s && !error && <p className="text-muted">{t("common.loading")}</p>}
+      {!s && !error && <Loading />}
       {s && (
         <div className="flex flex-col divide-y divide-line">
           <Section title={t("common.details")}>

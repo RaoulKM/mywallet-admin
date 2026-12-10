@@ -21,6 +21,30 @@ export const tokenStore = {
   clear: () => localStorage.removeItem(TOKEN_KEY),
 };
 
+/** Remembers a device trusted for 30 days after an e-mail verification. */
+export const deviceStore = {
+  get: () => (typeof window === "undefined" ? null : localStorage.getItem("mw_admin_device")),
+  set: (v: string) => localStorage.setItem("mw_admin_device", v),
+  clear: () => localStorage.removeItem("mw_admin_device"),
+};
+
+/** Sign-in step waiting for the e-mailed code (kept for the /verify page). */
+export interface PendingVerification {
+  challenge: string;
+  email_hint: string;
+  expires_in: number;
+  dev_code?: string;
+}
+export const pendingStore = {
+  get: (): PendingVerification | null => {
+    if (typeof window === "undefined") return null;
+    const v = sessionStorage.getItem("mw_admin_pending");
+    return v ? (JSON.parse(v) as PendingVerification) : null;
+  },
+  set: (v: PendingVerification) => sessionStorage.setItem("mw_admin_pending", JSON.stringify(v)),
+  clear: () => sessionStorage.removeItem("mw_admin_pending"),
+};
+
 export const localeStore = {
   get: (): Locale => {
     if (typeof window === "undefined") return "en";
@@ -40,6 +64,8 @@ function headers(json: boolean): HeadersInit {
   if (json) h["Content-Type"] = "application/json";
   const token = tokenStore.get();
   if (token) h.Authorization = `Bearer ${token}`;
+  const device = deviceStore.get();
+  if (device) h["X-Admin-Device"] = device;
   return h;
 }
 
@@ -73,7 +99,7 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
   }
   if (!res.ok) {
     const err = await toError(res);
-    if (res.status === 401 && tokenStore.get() && !path.startsWith("/admin/auth/login") && !path.startsWith("/admin/auth/two-factor")) onUnauthorized?.();
+    if (res.status === 401 && tokenStore.get() && !path.startsWith("/admin/auth/login") && !path.startsWith("/admin/auth/verify")) onUnauthorized?.();
     throw err;
   }
   if (res.status === 204) return undefined as T;

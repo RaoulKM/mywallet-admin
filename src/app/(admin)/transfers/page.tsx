@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { DateField, LoadError, Mono, SearchInput, Select, Title } from "@/components/common";
+import { DateField, Loading, LoadError, Mono, SearchInput, Select, Title } from "@/components/common";
 import { MoMoOpCard } from "@/components/MoMoOps";
 import { DataTable, Drawer, FilterBar, Pager, Section, type Column } from "@/components/table";
 import { Alert, Button, Modal, Row, StatusBadge, TextInput } from "@/components/ui";
@@ -148,7 +148,7 @@ function TransferDrawer({ reference, onClose, onChanged }: { reference: string; 
       }
     >
       {error && !tr ? <LoadError error={error} onRetry={reload} /> : null}
-      {!tr && !error && <p className="text-muted">{t("common.loading")}</p>}
+      {!tr && !error && <Loading />}
       {msg && <Alert kind={msg.kind}>{msg.text}</Alert>}
       {tr && (
         <div className="flex flex-col divide-y divide-line">

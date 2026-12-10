@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { LoadError, Mono, SearchInput, Select, Title } from "@/components/common";
+import { Loading, LoadError, Mono, SearchInput, Select, Title } from "@/components/common";
 import { DataTable, Drawer, FilterBar, Pager, Section, type Column } from "@/components/table";
 import { Alert, Button, Modal, Row, StatusBadge, TextInput } from "@/components/ui";
 import { useI18n } from "@/i18n/I18nProvider";
@@ -124,7 +124,7 @@ function UserDrawer({ id, onClose, onChanged }: { id: number; onClose: () => voi
         ))
       }
     >
-      {loading && !data && <p className="text-muted">{t("common.loading")}</p>}
+      {loading && !data && <Loading />}
       {error && !data ? <LoadError error={error} onRetry={reload} /> : null}
       {msg && <Alert kind={msg.kind}>{msg.text}</Alert>}
       {u && data && (

@@ -1,9 +1,10 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { Children, isValidElement, useState, type ReactNode } from "react";
 import { useI18n } from "@/i18n/I18nProvider";
-import { IconBack, IconChevron, IconX } from "./icons";
-import { cx, Spinner } from "./ui";
+import { IconBack, IconChevron, IconFilter, IconX } from "./icons";
+import { SearchInput, Skel } from "./common";
+import { cx } from "./ui";
 
 export interface Column<T> {
   key: string;
@@ -28,52 +29,111 @@ export function DataTable<T>({
 }) {
   const { t } = useI18n();
   return (
-    <div className="relative overflow-x-auto rounded-[20px] border border-line bg-white">
-      <table className="w-full min-w-[720px] border-collapse text-[14px]">
-        <thead>
-          <tr className="border-b border-line bg-field/60 text-left">
-            {columns.map((c) => (
-              <th
-                key={c.key}
-                scope="col"
-                className={cx("whitespace-nowrap px-4 py-3 text-[12px] font-bold tracking-wide text-muted uppercase", c.align === "right" && "text-right")}
-              >
-                {c.label}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r) => (
-            <tr
+    <>
+      {/* Phones: one card per row, label above value (no sideways scrolling). */}
+      <div className="relative flex flex-col gap-2.5 md:hidden">
+        {rows.map((r) => {
+          const [first, ...rest] = columns;
+          return (
+            <div
               key={rowKey(r)}
               onClick={onRowClick ? () => onRowClick(r) : undefined}
               onKeyDown={onRowClick ? (e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), onRowClick(r)) : undefined}
               tabIndex={onRowClick ? 0 : undefined}
-              className={cx("border-b border-line last:border-0", onRowClick && "cursor-pointer hover:bg-field/70 focus-visible:bg-field/70")}
+              role={onRowClick ? "button" : undefined}
+              className={cx(
+                "flex flex-col gap-2.5 rounded-[18px] border border-line bg-white p-4 text-[14px]",
+                onRowClick && "cursor-pointer active:bg-field/70",
+              )}
             >
+              <div className="min-w-0 font-semibold break-words">{first.render(r)}</div>
+              <dl className="grid grid-cols-2 gap-x-4 gap-y-2.5">
+                {rest.map((c) => (
+                  <div key={c.key} className="flex min-w-0 flex-col gap-0.5">
+                    <dt className="text-[11.5px] font-semibold tracking-wide text-muted uppercase">{c.label}</dt>
+                    <dd className="min-w-0 break-words [overflow-wrap:anywhere]">{c.render(r)}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          );
+        })}
+        {!rows.length && !loading && <div className="rounded-[18px] border border-line bg-white px-4 py-10 text-center text-muted">{t("common.empty")}</div>}
+        {loading && !rows.length && (
+          <div className="flex flex-col gap-2.5" role="status" aria-busy="true">
+            <span className="sr-only">{t("common.loading")}</span>
+            {[0, 1, 2, 3].map((i) => (
+              <div key={i} className="flex flex-col gap-3 rounded-[18px] border border-line bg-white p-4" style={{ opacity: 1 - i * 0.15 }}>
+                <Skel className="h-4 w-2/3" />
+                <div className="grid grid-cols-2 gap-3">
+                  <Skel className="h-3 w-3/4" />
+                  <Skel className="h-3 w-1/2" />
+                  <Skel className="h-3 w-2/3" />
+                  <Skel className="h-5 w-20 rounded-full" />
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+      <div className="relative hidden overflow-x-auto rounded-[20px] border border-line bg-white md:block">
+        <table className="w-full min-w-[720px] border-collapse text-[14px]">
+          <thead>
+            <tr className="border-b border-line bg-field/60 text-left">
               {columns.map((c) => (
-                <td key={c.key} className={cx("px-4 py-3 align-middle whitespace-nowrap", c.align === "right" && "text-right", c.className)}>
-                  {c.render(r)}
-                </td>
+                <th
+                  key={c.key}
+                  scope="col"
+                  className={cx("whitespace-nowrap px-4 py-3 text-[12px] font-bold tracking-wide text-muted uppercase", c.align === "right" && "text-right")}
+                >
+                  {c.label}
+                </th>
               ))}
             </tr>
-          ))}
-          {!rows.length && !loading && (
-            <tr>
-              <td colSpan={columns.length} className="px-4 py-12 text-center text-muted">
-                {t("common.empty")}
-              </td>
-            </tr>
-          )}
-        </tbody>
-      </table>
-      {loading && (
-        <div className="absolute inset-0 flex items-center justify-center bg-white/60" role="status">
-          <Spinner className="h-6 w-6 text-brand" />
-        </div>
-      )}
-    </div>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr
+                key={rowKey(r)}
+                onClick={onRowClick ? () => onRowClick(r) : undefined}
+                onKeyDown={onRowClick ? (e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), onRowClick(r)) : undefined}
+                tabIndex={onRowClick ? 0 : undefined}
+                className={cx("border-b border-line last:border-0", onRowClick && "cursor-pointer hover:bg-field/70 focus-visible:bg-field/70")}
+              >
+                {columns.map((c) => (
+                  <td key={c.key} className={cx("px-4 py-3 align-middle whitespace-nowrap", c.align === "right" && "text-right", c.className)}>
+                    {c.render(r)}
+                  </td>
+                ))}
+              </tr>
+            ))}
+            {!rows.length &&
+              loading &&
+              [0, 1, 2, 3, 4, 5].map((i) => (
+                <tr key={`sk${i}`} className="border-b border-line last:border-0" style={{ opacity: 1 - i * 0.12 }}>
+                  {columns.map((c, j) => (
+                    <td key={c.key} className="px-4 py-4">
+                      <Skel className={cx("h-3.5", j === 0 ? "w-28" : j === columns.length - 2 ? "h-6 w-20 rounded-full" : "w-24", c.align === "right" && "ml-auto")} />
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            {!rows.length && !loading && (
+              <tr>
+                <td colSpan={columns.length} className="px-4 py-12 text-center text-muted">
+                  {t("common.empty")}
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+        {loading && rows.length > 0 && (
+          <div className="absolute inset-x-0 top-0 h-0.5 overflow-hidden" role="status" aria-label={t("common.loading")}>
+            <span className="mw-bar block h-full w-1/3 bg-gold" />
+          </div>
+        )}
+      </div>
+    </>
   );
 }
 
@@ -165,10 +225,42 @@ export function Json({ value }: { value: unknown }) {
   return <pre className="max-h-64 overflow-auto rounded-xl bg-forest p-3 font-mono text-[12px] leading-relaxed text-mist">{text}</pre>;
 }
 
+/**
+ * Filters on one slim line: search box, then compact pills (status, dates…).
+ * On phones the pills fold behind a "Filters" button that shows how many are active.
+ */
 export function FilterBar({ children }: { children: ReactNode }) {
+  const { t } = useI18n();
+  const [open, setOpen] = useState(false);
+  const items = Children.toArray(children);
+  const hasSearch = isValidElement(items[0]) && items[0].type === SearchInput;
+  const search = hasSearch ? items[0] : null;
+  const rest = hasSearch ? items.slice(1) : items;
+  const active = rest.filter((c) => isValidElement<{ value?: unknown }>(c) && !!c.props.value).length;
+  if (!search) {
+    return <div className="flex flex-wrap items-center gap-2">{rest}</div>;
+  }
   return (
-    <div className="flex flex-wrap items-end gap-3 rounded-[20px] border border-line bg-white p-4 [&>*:first-child]:min-w-[220px] [&>*:first-child]:flex-[2]">
-      {children}
+    <div className="flex flex-col gap-2 md:flex-row md:flex-wrap md:items-center">
+      <div className="flex items-center gap-2 md:w-[340px] md:flex-none lg:w-[380px]">
+        <div className="min-w-0 flex-1">{search}</div>
+        {rest.length > 0 && (
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            className={cx(
+              "inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-[13.5px] font-semibold transition-colors md:hidden",
+              open || active ? "border-brand/40 bg-brand-soft text-brand" : "border-line bg-white text-ink",
+            )}
+          >
+            <IconFilter size={16} />
+            {t("common.filters")}
+            {active > 0 && <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-brand px-1 text-[11px] font-bold text-white">{active}</span>}
+          </button>
+        )}
+      </div>
+      <div className={cx("flex-wrap items-center gap-2 md:flex", open ? "flex" : "hidden")}>{rest}</div>
     </div>
   );
 }

@@ -16,7 +16,7 @@ export function LogoMark({ size = 46, className }: { size?: number; className?: 
 
 export function Wordmark({ className }: { className?: string }) {
   return (
-    <span className={cx("font-extrabold tracking-tight", className)}>
+    <span className={cx("font-display font-extrabold tracking-tight", className)}>
       <span>My</span>
       <span className="text-gold">Wallet</span>
     </span>

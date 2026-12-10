@@ -17,7 +17,7 @@ export default function OverviewPage() {
   const recent = useApi<Paginated<TransferRow>>("/admin/transfers?per_page=6");
   const router = useRouter();
 
-  if (loading && !data) return <Loading />;
+  if (loading && !data) return <Loading variant="overview" />;
   if (error && !data) return <LoadError error={error} onRetry={reload} />;
   if (!data) return null;
   const cur = data.currency;

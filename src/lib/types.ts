@@ -7,7 +7,6 @@ export interface Admin {
   role: "super_admin" | "admin" | "support";
   status?: string;
   last_login_at?: string | null;
-  two_factor_confirmed_at?: string | null;
   created_at?: string;
 }
 

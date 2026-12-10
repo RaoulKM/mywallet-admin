@@ -17,7 +17,8 @@
   --color-danger-soft: #fdecea;
   --color-info: #1f5fbf;
   --color-info-soft: #e7effb;
-  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-text), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-bank), ui-sans-serif, system-ui, sans-serif;
   --radius-card: 18px;
 }
 
@@ -28,8 +29,25 @@ body {
 }
 
 .num {
-  font-variant-numeric: tabular-nums;
+  font-family: var(--font-bank), ui-sans-serif, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: -0.01em;
+}
+
+/* Titles in the display face */
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-bank), ui-sans-serif, system-ui, sans-serif;
   letter-spacing: -0.02em;
+}
+
+/* Calm reading: comfortable line height, no harsh rendering */
+body {
+  line-height: 1.55;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "cv11", "ss01";
 }
 
 /* Logo watermark in the backgrounds (premium bank look from the mockup) */
@@ -141,6 +159,50 @@ body {
   .mw-d1,
   .mw-d2,
   .mw-d3 {
+    animation: none;
+  }
+}
+
+/* Skeletons: calm shimmer instead of a spinner while data loads */
+.mw-skel {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: #e8ede9;
+  border-radius: 10px;
+}
+.mw-skel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
+  animation: mw-skel 1.4s ease-in-out infinite;
+}
+@keyframes mw-skel {
+  to {
+    transform: translateX(100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mw-skel::after {
+    animation: none;
+  }
+}
+
+/* Dropdown list (styled select) */
+@keyframes mw-menu {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+}
+.mw-menu {
+  animation: mw-menu 0.16s ease-out both;
+  transform-origin: top;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mw-menu {
     animation: none;
   }
 }
