@@ -8,7 +8,7 @@ import { cx } from "./ui";
 
 export function LogoMark({ size = 46, className }: { size?: number; className?: string }) {
   return (
-    <span className={cx("flex shrink-0 items-center justify-center bg-white", className)} style={{ width: size, height: size, borderRadius: size * 0.3 }}>
+    <span className={cx("flex shrink-0 items-center justify-center bg-surface", className)} style={{ width: size, height: size, borderRadius: size * 0.3 }}>
       <Image src="/logo-mark.png" alt="MyWallet" width={640} height={355} style={{ width: size * 0.82, height: "auto" }} priority />
     </span>
   );

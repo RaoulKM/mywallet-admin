@@ -70,7 +70,7 @@ export default function ReportsPage() {
               type="month"
               value={month}
               onChange={(e) => setMonth(e.target.value)}
-              className="h-11 rounded-xl border-[1.5px] border-line bg-white px-3 text-[14px] focus:border-brand focus:outline-none"
+              className="h-11 rounded-xl border-[1.5px] border-line bg-surface px-3 text-[14px] focus:border-brand focus:outline-none"
             />
           </label>
           <Button className="h-11 rounded-xl" loading={loading} onClick={show} disabled={!month}>

@@ -178,4 +178,18 @@ export interface Overview {
     daily: { day: string; count: number; volume: string | number }[];
   };
   alerts: { transfers_in_progress: number; refunds_pending: number; refunds_failed: number; momo_pending_over_10min: number };
+  period?: "7d" | "30d" | "month";
+  changes?: { volume: number | null; savings: number | null; fees: number | null };
+  signups_7d?: { count: number; change: number | null };
+  momo?: { success_rate: number | null; pending: number; target: number };
+  savings_split?: { bloquee: number; libre: number; goal_reached: number; closed: number; bloquee_count?: number; libre_count?: number };
+  feed?: {
+    new_users_today: number;
+    last_signup_at: string | null;
+    pending_payments: number;
+    refunds_done: number;
+    last_admin_login: { name: string; last_login_at: string } | null;
+  };
+  activity?: { id: number; action: string; target_type: string | null; target_id: number | null; created_at: string; admin: { id: number; name: string } | null }[];
+  admins_online?: { id: number; name: string; email: string; role: string; online: boolean }[];
 }

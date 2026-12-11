@@ -14,7 +14,7 @@ export function AdminHero({ className }: { className?: string }) {
     <div className={cx("relative mx-auto h-[340px] w-full max-w-[460px] select-none", className)} aria-hidden="true">
       <span className="absolute left-1/2 top-1/2 h-[320px] w-[320px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/10" />
       {/* window */}
-      <div className="mw-float absolute left-1/2 top-1/2 flex w-[340px] -translate-x-1/2 -translate-y-1/2 flex-col gap-3 rounded-[22px] bg-white p-4 shadow-[0_30px_60px_rgba(0,0,0,.45)]">
+      <div className="mw-float absolute left-1/2 top-1/2 flex w-[340px] -translate-x-1/2 -translate-y-1/2 flex-col gap-3 rounded-[22px] bg-surface p-4 shadow-[0_30px_60px_rgba(0,0,0,.45)]">
         <div className="flex items-center justify-between">
           <span className="flex items-center gap-1.5">
             <Image src="/logo-mark.png" alt="" width={640} height={355} style={{ width: 30, height: "auto" }} />
@@ -55,7 +55,7 @@ export function AdminHero({ className }: { className?: string }) {
           ))}
         </div>
       </div>
-      <div className="mw-float-slow absolute -left-2 top-4 flex items-center gap-2.5 rounded-2xl bg-white px-3.5 py-2.5 shadow-[0_16px_34px_rgba(0,0,0,.3)]">
+      <div className="mw-float-slow absolute -left-2 top-4 flex items-center gap-2.5 rounded-2xl bg-surface px-3.5 py-2.5 shadow-[0_16px_34px_rgba(0,0,0,.3)]">
         <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gold-soft text-gold-ink">
           <IconRefund size={18} />
         </span>
@@ -64,8 +64,8 @@ export function AdminHero({ className }: { className?: string }) {
           <span className="text-[10.5px] text-muted">{t("art.refundSub")}</span>
         </span>
       </div>
-      <div className="mw-float absolute -right-2 bottom-2 flex items-center gap-2.5 rounded-2xl bg-white px-3.5 py-2.5 shadow-[0_16px_34px_rgba(0,0,0,.3)]">
-        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand text-white">
+      <div className="mw-float absolute -right-2 bottom-2 flex items-center gap-2.5 rounded-2xl bg-surface px-3.5 py-2.5 shadow-[0_16px_34px_rgba(0,0,0,.3)]">
+        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand text-forest">
           <IconCheck size={18} />
         </span>
         <span className="flex flex-col">

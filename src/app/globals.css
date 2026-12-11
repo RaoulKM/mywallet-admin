@@ -1,31 +1,38 @@
 @import "tailwindcss";
 
 @theme {
-  --color-forest: #062f1e; /* dark bands */
-  --color-forest-2: #0a4029;
-  --color-brand: #0d5c3a; /* actions */
-  --color-brand-soft: #e6f0ea;
-  --color-gold: #e9b526; /* accents */
-  --color-gold-soft: #fbf1d3;
-  --color-gold-ink: #7a5600;
-  --color-ink: #0b1f16;
-  --color-muted: #5c6a63;
-  --color-mist: #b9d3c4;
-  --color-line: #e3e8e4;
-  --color-field: #f3f5f2;
-  --color-danger: #b42318;
-  --color-danger-soft: #fdecea;
-  --color-info: #1f5fbf;
-  --color-info-soft: #e7effb;
-  --font-sans: var(--font-text), ui-sans-serif, system-ui, sans-serif;
+  /* Back-office v2: dark ground, lime accents */
+  --color-ground: #0d100e;
+  --color-surface: #161b18;
+  --color-forest: #101511; /* dark bands, text on lime */
+  --color-forest-2: #1b221d;
+  --color-brand: #b6f24a; /* actions (lime) */
+  --color-brand-soft: #232f17;
+  --color-gold: #b6f24a;
+  --color-gold-soft: #2b3517;
+  --color-gold-ink: #d3f78f;
+  --color-ink: #eef2ee;
+  --color-muted: #8e9891;
+  --color-mist: #b3bdb6;
+  --color-line: #29302b;
+  --color-field: #1d231f;
+  --color-danger: #f2766b;
+  --color-danger-soft: #3a1f1d;
+  --color-info: #86b4ff;
+  --color-info-soft: #1c2638;
+  --font-sans: var(--font-bank), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-bank), ui-sans-serif, system-ui, sans-serif;
+  --font-weight-bold: 600;
+  --font-weight-extrabold: 600;
+  --font-weight-black: 600;
   --radius-card: 18px;
 }
 
 html,
 body {
-  background: #ffffff;
+  background: var(--color-ground);
   color: var(--color-ink);
+  color-scheme: dark;
 }
 
 .num {
@@ -52,11 +59,14 @@ body {
 
 /* Logo watermark in the backgrounds (premium bank look from the mockup) */
 .wm-dark {
-  background-color: var(--color-forest);
-  background-image: url("/watermark-light.png");
+  background-color: var(--color-surface);
+  background-image:
+    url("/watermark-light.png"),
+    radial-gradient(circle at 100% 0%, rgba(182, 242, 74, 0.1), transparent 260px);
   background-repeat: no-repeat;
-  background-position: right -80px top -20px;
-  background-size: 340px auto;
+  background-position: right -80px top -20px, 0 0;
+  background-size: 300px auto, auto;
+  background-blend-mode: soft-light, normal;
 }
 .wm-light {
   background-image: url("/watermark-dark.png");
@@ -64,6 +74,7 @@ body {
   background-position: right -120px bottom 40px;
   background-size: 460px auto;
   background-attachment: fixed;
+  opacity: 1;
 }
 
 @layer base {
@@ -168,7 +179,7 @@ body {
   position: relative;
   display: block;
   overflow: hidden;
-  background: #e8ede9;
+  background: #1f2621;
   border-radius: 10px;
 }
 .mw-skel::after {
@@ -176,7 +187,7 @@ body {
   position: absolute;
   inset: 0;
   transform: translateX(-100%);
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent);
   animation: mw-skel 1.4s ease-in-out infinite;
 }
 @keyframes mw-skel {

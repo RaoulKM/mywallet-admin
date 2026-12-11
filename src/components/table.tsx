@@ -42,7 +42,7 @@ export function DataTable<T>({
               tabIndex={onRowClick ? 0 : undefined}
               role={onRowClick ? "button" : undefined}
               className={cx(
-                "flex flex-col gap-2.5 rounded-[18px] border border-line bg-white p-4 text-[14px]",
+                "flex flex-col gap-2.5 rounded-[18px] border border-line bg-surface p-4 text-[14px]",
                 onRowClick && "cursor-pointer active:bg-field/70",
               )}
             >
@@ -58,12 +58,12 @@ export function DataTable<T>({
             </div>
           );
         })}
-        {!rows.length && !loading && <div className="rounded-[18px] border border-line bg-white px-4 py-10 text-center text-muted">{t("common.empty")}</div>}
+        {!rows.length && !loading && <div className="rounded-[18px] border border-line bg-surface px-4 py-10 text-center text-muted">{t("common.empty")}</div>}
         {loading && !rows.length && (
           <div className="flex flex-col gap-2.5" role="status" aria-busy="true">
             <span className="sr-only">{t("common.loading")}</span>
             {[0, 1, 2, 3].map((i) => (
-              <div key={i} className="flex flex-col gap-3 rounded-[18px] border border-line bg-white p-4" style={{ opacity: 1 - i * 0.15 }}>
+              <div key={i} className="flex flex-col gap-3 rounded-[18px] border border-line bg-surface p-4" style={{ opacity: 1 - i * 0.15 }}>
                 <Skel className="h-4 w-2/3" />
                 <div className="grid grid-cols-2 gap-3">
                   <Skel className="h-3 w-3/4" />
@@ -76,7 +76,7 @@ export function DataTable<T>({
           </div>
         )}
       </div>
-      <div className="relative hidden overflow-x-auto rounded-[20px] border border-line bg-white md:block">
+      <div className="relative hidden overflow-x-auto rounded-[20px] border border-line bg-surface md:block">
         <table className="w-full min-w-[720px] border-collapse text-[14px]">
           <thead>
             <tr className="border-b border-line bg-field/60 text-left">
@@ -147,7 +147,7 @@ export function Pager({ page, last, total, onPage }: { page: number; last: numbe
         <button
           disabled={page <= 1}
           onClick={() => onPage(page - 1)}
-          className="flex h-10 items-center gap-1 rounded-xl border border-line bg-white px-3 font-semibold text-ink disabled:opacity-40"
+          className="flex h-10 items-center gap-1 rounded-xl border border-line bg-surface px-3 font-semibold text-ink disabled:opacity-40"
         >
           <IconBack size={16} />
           {t("common.previous")}
@@ -155,7 +155,7 @@ export function Pager({ page, last, total, onPage }: { page: number; last: numbe
         <button
           disabled={page >= last}
           onClick={() => onPage(page + 1)}
-          className="flex h-10 items-center gap-1 rounded-xl border border-line bg-white px-3 font-semibold text-ink disabled:opacity-40"
+          className="flex h-10 items-center gap-1 rounded-xl border border-line bg-surface px-3 font-semibold text-ink disabled:opacity-40"
         >
           {t("common.next")}
           <IconChevron size={16} />
@@ -187,7 +187,7 @@ export function Drawer({
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className="flex h-full w-full max-w-[620px] flex-col bg-white shadow-2xl"
+        className="flex h-full w-full max-w-[620px] flex-col bg-surface shadow-2xl"
         onMouseDown={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between gap-4 border-b border-line px-6 py-5">
@@ -251,12 +251,12 @@ export function FilterBar({ children }: { children: ReactNode }) {
             aria-expanded={open}
             className={cx(
               "inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-[13.5px] font-semibold transition-colors md:hidden",
-              open || active ? "border-brand/40 bg-brand-soft text-brand" : "border-line bg-white text-ink",
+              open || active ? "border-brand/40 bg-brand-soft text-brand" : "border-line bg-surface text-ink",
             )}
           >
             <IconFilter size={16} />
             {t("common.filters")}
-            {active > 0 && <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-brand px-1 text-[11px] font-bold text-white">{active}</span>}
+            {active > 0 && <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-brand px-1 text-[11px] font-bold text-forest">{active}</span>}
           </button>
         )}
       </div>

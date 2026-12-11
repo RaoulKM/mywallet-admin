@@ -146,12 +146,12 @@ export function Dropdown({
           variant === "pill"
             ? cx(
                 "h-10 max-w-full rounded-full border pr-3 pl-3.5 text-[13.5px] whitespace-nowrap focus-visible:border-brand",
-                active ? "border-brand/40 bg-brand-soft text-brand" : "border-line bg-white text-ink hover:border-brand/40",
+                active ? "border-brand/40 bg-brand-soft text-brand" : "border-line bg-surface text-ink hover:border-brand/40",
                 open && "border-brand",
               )
             : cx(
-                "h-[52px] w-full rounded-2xl border-[1.5px] bg-field px-4 text-[16px] font-semibold text-ink focus-visible:border-brand focus-visible:bg-white",
-                open ? "border-brand bg-white" : invalid ? "border-danger" : "border-line",
+                "h-[52px] w-full rounded-2xl border-[1.5px] bg-field px-4 text-[16px] font-semibold text-ink focus-visible:border-brand focus-visible:bg-surface",
+                open ? "border-brand bg-surface" : invalid ? "border-danger" : "border-line",
               ),
         )}
       >
@@ -167,7 +167,7 @@ export function Dropdown({
           id={listId}
           role="listbox"
           aria-label={label}
-          className="mw-menu fixed z-[90] overflow-y-auto rounded-2xl border border-line bg-white p-1.5 shadow-[0_18px_44px_rgba(6,47,30,.18)]"
+          className="mw-menu fixed z-[90] overflow-y-auto rounded-2xl border border-line bg-surface p-1.5 shadow-[0_18px_44px_rgba(0,0,0,.5)]"
           style={{ left: pos.left, top: pos.top, bottom: pos.bottom, minWidth: pos.width, maxHeight: pos.maxH }}
         >
           {options.map((o, i) => {
@@ -191,7 +191,7 @@ export function Dropdown({
                   <span className="truncate">{o.label}</span>
                   {o.hint && <span className="text-[12px] font-normal text-muted">{o.hint}</span>}
                 </span>
-                <span className={cx("flex h-5 w-5 shrink-0 items-center justify-center rounded-full", sel ? "bg-brand text-white" : "")}>
+                <span className={cx("flex h-5 w-5 shrink-0 items-center justify-center rounded-full", sel ? "bg-brand text-forest" : "")}>
                   {sel && <IconCheck size={13} />}
                 </span>
               </li>

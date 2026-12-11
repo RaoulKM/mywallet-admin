@@ -1,12 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Loading, LoadError, Mono, SearchInput, Select, Title } from "@/components/common";
 import { DataTable, Drawer, FilterBar, Pager, Section, type Column } from "@/components/table";
 import { Alert, Button, Modal, Row, StatusBadge, TextInput } from "@/components/ui";
 import { useI18n } from "@/i18n/I18nProvider";
 import { api } from "@/lib/api";
-import { date, dateTime, fullName, money, n, phone } from "@/lib/format";
+import { date, dateTime, fullName, money, n, phone, queryParam } from "@/lib/format";
 import type { AuditRow, SavingsRow, SavingsTxRow, TransferRow, UserRow } from "@/lib/types";
 import { useApi } from "@/lib/useApi";
 import { useDebounced, usePaged } from "@/lib/usePaged";
@@ -22,6 +22,10 @@ interface UserFile {
 export default function UsersPage() {
   const { t, locale } = useI18n();
   const [q, setQ] = useState("");
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setQ(queryParam("q"));
+  }, []);
   const [status, setStatus] = useState("");
   const dq = useDebounced(q);
   const list = usePaged<UserRow>("/admin/users", { q: dq, status });

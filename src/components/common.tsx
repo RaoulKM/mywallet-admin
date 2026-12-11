@@ -37,7 +37,7 @@ export function Kpi({
 }) {
   const dark = tone === "dark";
   return (
-    <div className={cx("flex min-w-0 flex-col gap-1.5 rounded-[20px] p-5", dark ? "wm-dark text-white" : "border border-line bg-white")} title={title}>
+    <div className={cx("flex min-w-0 flex-col gap-1.5 rounded-[20px] p-5", dark ? "wm-dark text-white" : "border border-line bg-surface")} title={title}>
       <div className="flex items-start justify-between gap-2">
         <span className={cx("text-[13px] font-semibold", dark ? "text-mist" : "text-muted")}>{label}</span>
         {icon && (
@@ -80,7 +80,7 @@ export function Loading({ variant = "detail" }: { variant?: "overview" | "form" 
         </div>
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {[0, 1, 2, 3].map((i) => (
-            <div key={i} className={cx("flex flex-col gap-3 rounded-[20px] p-5", i === 0 ? "bg-forest" : "border border-line bg-white")}>
+            <div key={i} className={cx("flex flex-col gap-3 rounded-[20px] p-5", i === 0 ? "bg-forest" : "border border-line bg-surface")}>
               <Skel className={cx("h-3.5 w-24", i === 0 && "!bg-white/10")} />
               <Skel className={cx("h-8 w-36", i === 0 && "!bg-white/10")} />
               <Skel className={cx("h-3 w-28", i === 0 && "!bg-white/10")} />
@@ -88,7 +88,7 @@ export function Loading({ variant = "detail" }: { variant?: "overview" | "form" 
           ))}
         </div>
         <div className="grid gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-          <div className="flex flex-col gap-4 rounded-[20px] border border-line bg-white p-5">
+          <div className="flex flex-col gap-4 rounded-[20px] border border-line bg-surface p-5">
             <Skel className="h-4 w-40" />
             <div className="flex h-44 items-end gap-2">
               {[40, 65, 30, 80, 55, 90, 45, 70, 35, 60, 75, 50, 85, 40].map((h, i) => (
@@ -96,7 +96,7 @@ export function Loading({ variant = "detail" }: { variant?: "overview" | "form" 
               ))}
             </div>
           </div>
-          <div className="flex flex-col gap-3 rounded-[20px] border border-line bg-white p-5">
+          <div className="flex flex-col gap-3 rounded-[20px] border border-line bg-surface p-5">
             <Skel className="h-4 w-32" />
             {[0, 1, 2, 3].map((i) => (
               <Skel key={i} className="h-11 w-full rounded-xl" />
@@ -106,7 +106,7 @@ export function Loading({ variant = "detail" }: { variant?: "overview" | "form" 
         <SkelTable rows={5} cols={5} />
       </div>
     ) : variant === "form" ? (
-      <div className="flex flex-col gap-5 rounded-[20px] border border-line bg-white p-6">
+      <div className="flex flex-col gap-5 rounded-[20px] border border-line bg-surface p-6">
         <Skel className="h-5 w-48" />
         {[0, 1, 2, 3].map((i) => (
           <div key={i} className="flex flex-col gap-2 border-t border-line pt-4 sm:flex-row sm:items-center sm:justify-between">
@@ -149,7 +149,7 @@ export function Loading({ variant = "detail" }: { variant?: "overview" | "form" 
 /** Table-shaped placeholder (header + rows), also used by DataTable on first load. */
 export function SkelTable({ rows = 6, cols = 5 }: { rows?: number; cols?: number }) {
   return (
-    <div className="overflow-hidden rounded-[20px] border border-line bg-white" aria-hidden="true">
+    <div className="overflow-hidden rounded-[20px] border border-line bg-surface" aria-hidden="true">
       <div className="flex gap-6 border-b border-line bg-field/60 px-4 py-3.5">
         {Array.from({ length: cols }).map((_, i) => (
           <Skel key={i} className="h-3 flex-1 !bg-line" />
@@ -193,7 +193,7 @@ export function SearchInput({ value, onChange, placeholder }: { value: string; o
         placeholder={placeholder}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="h-10 w-full rounded-full border border-line bg-white pr-4 pl-10 text-[14px] transition-colors focus:border-brand focus:outline-none"
+        className="h-10 w-full rounded-full border border-line bg-surface pr-4 pl-10 text-[14px] transition-colors focus:border-brand focus:outline-none"
       />
     </span>
   );
@@ -202,7 +202,7 @@ export function SearchInput({ value, onChange, placeholder }: { value: string; o
 const pill = (active: boolean) =>
   cx(
     "relative inline-flex h-10 max-w-full items-center gap-1.5 rounded-full border pl-3.5 text-[13.5px] whitespace-nowrap transition-colors focus-within:border-brand",
-    active ? "border-brand/40 bg-brand-soft text-brand" : "border-line bg-white text-ink hover:border-brand/40",
+    active ? "border-brand/40 bg-brand-soft text-brand" : "border-line bg-surface text-ink hover:border-brand/40",
   );
 
 /** Compact filter pill: "Statut : Tous ▾", with the MyWallet-styled list. */

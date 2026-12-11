@@ -85,7 +85,7 @@ export default function MoMoLogPage() {
             { value: "disbursement", label: t("momo.disbursement") },
           ]}
         />
-        <div className="flex h-11 items-center rounded-xl border-[1.5px] border-line bg-white px-3">
+        <div className="flex h-11 items-center rounded-xl border-[1.5px] border-line bg-surface px-3">
           <Toggle checked={errorsOnly} onChange={setErrorsOnly} label={t("momo.errorsOnly")} />
         </div>
       </FilterBar>

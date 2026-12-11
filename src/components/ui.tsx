@@ -13,11 +13,11 @@ export function cx(...c: (string | false | null | undefined)[]) {
 type Variant = "primary" | "secondary" | "gold" | "ghost" | "danger";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-brand text-white hover:bg-forest disabled:bg-brand/50",
-  secondary: "bg-white text-ink border-[1.5px] border-line hover:border-brand/40",
-  gold: "bg-gold text-forest hover:bg-[#f0c13d]",
+  primary: "bg-brand text-forest hover:bg-[#c9f76e] disabled:bg-brand/40",
+  secondary: "bg-surface text-ink border-[1.5px] border-line hover:border-brand/40",
+  gold: "bg-gold text-forest hover:bg-[#c8f06a]",
   ghost: "bg-transparent text-brand hover:bg-brand-soft",
-  danger: "bg-white text-danger border-[1.5px] border-danger/30 hover:bg-danger-soft",
+  danger: "bg-surface text-danger border-[1.5px] border-danger/30 hover:bg-danger-soft",
 };
 
 export function Button({
@@ -80,7 +80,7 @@ export function Field({ label, hint, error, children, htmlFor }: { label: string
 }
 
 export const inputClass =
-  "h-[52px] w-full rounded-2xl border-[1.5px] border-line bg-field px-4 text-[16px] font-semibold text-ink placeholder:font-normal placeholder:text-muted/70 focus:border-brand focus:bg-white focus:outline-none";
+  "h-[52px] w-full rounded-2xl border-[1.5px] border-line bg-field px-4 text-[16px] font-semibold text-ink placeholder:font-normal placeholder:text-muted/70 focus:border-brand focus:bg-surface focus:outline-none";
 
 export function TextInput({
   label,
@@ -151,7 +151,7 @@ export function PhoneInput({
     <Field label={label} error={error} htmlFor={id}>
       <div
         className={cx(
-          "flex h-[52px] items-center gap-3 rounded-2xl border-[1.5px] border-line bg-field px-4 focus-within:border-brand focus-within:bg-white",
+          "flex h-[52px] items-center gap-3 rounded-2xl border-[1.5px] border-line bg-field px-4 focus-within:border-brand focus-within:bg-surface",
           error && "border-danger",
         )}
       >
@@ -195,7 +195,7 @@ export function AmountInput({
     <Field label={label} hint={hint} error={error} htmlFor={id}>
       <div
         className={cx(
-          "flex h-[64px] items-center gap-3 rounded-2xl border-[1.5px] border-line bg-field px-4 focus-within:border-brand focus-within:bg-white",
+          "flex h-[64px] items-center gap-3 rounded-2xl border-[1.5px] border-line bg-field px-4 focus-within:border-brand focus-within:bg-surface",
           error && "border-danger",
         )}
       >
@@ -264,8 +264,8 @@ export function DigitsInput({
               key={i}
               className={cx(
                 "flex h-14 w-12 items-center justify-center rounded-2xl border-[1.5px] bg-field text-[22px] font-extrabold transition-colors",
-                error ? "border-danger" : ch ? "border-brand bg-white" : "border-line",
-                active && "peer-focus:border-brand peer-focus:bg-white",
+                error ? "border-danger" : ch ? "border-brand bg-surface" : "border-line",
+                active && "peer-focus:border-brand peer-focus:bg-surface",
               )}
             >
               {ch ? secret ? <span className="h-3 w-3 rounded-full bg-ink" /> : ch : ""}
@@ -326,7 +326,7 @@ export function Alert({ kind = "error", children }: { kind?: "error" | "info" | 
 }
 
 export function Card({ className, children }: { className?: string; children: ReactNode }) {
-  return <div className={cx("rounded-[20px] border border-line bg-white", className)}>{children}</div>;
+  return <div className={cx("rounded-[20px] border border-line bg-surface", className)}>{children}</div>;
 }
 
 const statusStyle: Record<string, string> = {
@@ -371,7 +371,7 @@ export function PageHeader({ title, subtitle, back, action }: { title: string; s
           <Link
             href={back}
             aria-label={t("common.back")}
-            className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-line bg-white text-ink hover:border-brand/40"
+            className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-line bg-surface text-ink hover:border-brand/40"
           >
             <IconBack size={20} />
           </Link>
@@ -401,7 +401,7 @@ export function Modal({ open, onClose, title, children }: { open: boolean; onClo
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className="max-h-[92vh] w-full overflow-y-auto rounded-t-[28px] bg-white p-6 shadow-2xl sm:max-w-[440px] sm:rounded-[28px]"
+        className="max-h-[92vh] w-full overflow-y-auto rounded-t-[28px] bg-surface p-6 shadow-2xl sm:max-w-[440px] sm:rounded-[28px]"
         onMouseDown={(e) => e.stopPropagation()}
       >
         <div className="mb-5 flex items-center justify-between gap-4">
@@ -442,7 +442,7 @@ export function Segmented<T extends string>({
           onClick={() => onChange(o.value)}
           className={cx(
             "h-10 rounded-full px-4 text-[14px] font-semibold transition-colors",
-            value === o.value ? "bg-forest text-white" : "border border-line bg-white text-ink hover:border-brand/40",
+            value === o.value ? "bg-forest text-white" : "border border-line bg-surface text-ink hover:border-brand/40",
           )}
         >
           {o.label}
@@ -460,7 +460,7 @@ export function Toggle({ checked, onChange, label, description }: { checked: boo
         {description && <span className="text-[13px] text-muted">{description}</span>}
       </span>
       <input type="checkbox" className="peer sr-only" checked={checked} onChange={(e) => onChange(e.target.checked)} />
-      <span className="relative h-7 w-12 shrink-0 rounded-full bg-line transition-colors peer-checked:bg-brand peer-focus-visible:outline-2 peer-focus-visible:outline-brand after:absolute after:left-1 after:top-1 after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow after:transition-transform peer-checked:after:translate-x-5" />
+      <span className="relative h-7 w-12 shrink-0 rounded-full bg-line transition-colors peer-checked:bg-brand peer-focus-visible:outline-2 peer-focus-visible:outline-brand after:absolute after:left-1 after:top-1 after:h-5 after:w-5 after:rounded-full after:bg-surface after:shadow after:transition-transform peer-checked:after:translate-x-5" />
     </label>
   );
 }

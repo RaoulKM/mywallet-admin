@@ -244,7 +244,7 @@ export default function SettingsPage() {
 
       {/* Save bar: visible as soon as something changed, whatever the section. */}
       {isSuper && changed.length > 0 && (
-        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/95 backdrop-blur lg:left-[240px] xl:left-[256px]">
+        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface/95 backdrop-blur lg:left-[240px] xl:left-[256px]">
           <div className="mx-auto flex max-w-[1180px] flex-wrap items-center justify-between gap-3 px-5 py-3.5">
             <span className="flex items-center gap-2 text-[14px] font-semibold">
               <span className="h-2.5 w-2.5 rounded-full bg-gold" />
@@ -335,7 +335,7 @@ function SettingRow({
         <p className="text-[13px] leading-relaxed text-muted">{hint}</p>
       </div>
       <div className="flex flex-col gap-1.5">
-        <div className={cx("flex h-11 items-center overflow-hidden rounded-xl border-[1.5px] bg-field focus-within:border-brand focus-within:bg-white", error ? "border-danger" : "border-line", disabled && "opacity-70")}>
+        <div className={cx("flex h-11 items-center overflow-hidden rounded-xl border-[1.5px] bg-field focus-within:border-brand focus-within:bg-surface", error ? "border-danger" : "border-line", disabled && "opacity-70")}>
           <input
             id={id}
             type="number"
@@ -349,7 +349,7 @@ function SettingRow({
             aria-invalid={!!error}
             className="num h-full min-w-0 flex-1 bg-transparent px-3.5 text-right text-[15px] font-semibold focus:outline-none"
           />
-          <span className="flex h-full items-center border-l border-line bg-white px-3 text-[12.5px] font-bold text-muted">{unit}</span>
+          <span className="flex h-full items-center border-l border-line bg-surface px-3 text-[12.5px] font-bold text-muted">{unit}</span>
         </div>
         {error ? <span className="text-[12.5px] font-medium text-danger">{error}</span> : dirty ? <span className="text-[12.5px] text-muted">{t("settings.was", { v: initial })}</span> : null}
       </div>
@@ -528,7 +528,7 @@ function Legal() {
             href={`${SITE_URL}/legal/${slug}`}
             target="_blank"
             rel="noreferrer"
-            className="group flex items-start gap-3.5 rounded-[18px] border border-line bg-white p-4 transition-colors hover:border-brand/50"
+            className="group flex items-start gap-3.5 rounded-[18px] border border-line bg-surface p-4 transition-colors hover:border-brand/50"
           >
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand">
               <IconFile size={18} />

@@ -37,7 +37,7 @@ export function AuthLayout({ title, subtitle, children }: { title: string; subti
           {t("common.secureFooter")}
         </span>
       </div>
-      <div className="flex flex-1 flex-col rounded-t-[28px] bg-white lg:items-center lg:justify-center lg:rounded-none lg:rounded-l-[36px]">
+      <div className="flex flex-1 flex-col rounded-t-[28px] bg-surface lg:items-center lg:justify-center lg:rounded-none lg:rounded-l-[36px]">
         <div className="flex w-full max-w-[440px] flex-1 flex-col gap-6 px-5 pt-7 pb-8 lg:flex-none lg:px-0 lg:py-12">
           <div className="hidden flex-col gap-2 lg:flex">
             <h2 className="text-[28px] font-extrabold tracking-tight">{title}</h2>
